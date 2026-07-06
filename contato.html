@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contato | Eduardo Okasaki</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!--  menu  -->
+    <nav>
+
+        <a href="index.html">Sobre mim</a>
+        <a href="formacao.html">Formação</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="contato.html">Contato</a>
+
+        <!-- Botão tema -->
+        <button id="tema" onclick="document.body.classList.toggle('dark-mode')">
+            Tema
+        </button>
+
+    </nav>
+
+    <!--  CONTEÚDO  -->
+    <main class="container">
+
+        <!-- INTRODUÇÃO -->
+        <section class="card">
+
+            <h2>Contato</h2>
+
+            <p>
+                Caso queira entrar em contato, preencha o formulário abaixo.
+                Responderei assim que possível.
+            </p>
+
+        </section>
+
+        <!-- menu CONTATO  -->
+        <section class="contato">
+
+            <!-- INFORMAÇÕES -->
+            <div class="info">
+
+                <h3>📌 Informações</h3>
+
+                <p><strong>Nome:</strong> Eduardo Okasaki</p>
+
+                <p><strong>Curso:</strong> Análise e Desenvolvimento de Sistemas</p>
+
+                <p><strong>Email:</strong> eduardo.okasaki@email.com</p>
+
+                <p><strong>Local:</strong> Brasil</p>
+
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <form id="formulario">
+
+                <label>Nome</label>
+                <input type="text" id="nome" placeholder="Digite seu nome">
+
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Digite seu email">
+
+                <label>Mensagem</label>
+                <textarea id="mensagem" placeholder="Digite sua mensagem"></textarea>
+
+                <button type="button" onclick="enviarFormulario()">
+                    Enviar
+                </button>
+
+                <!-- mensagem de sucesso -->
+                <div id="mensagemSucesso"></div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!--  RODAPÉ  -->
+    <footer>
+
+        <p>Eduardo Okasaki - 2026</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function enviarFormulario() {
+
+            let nome = document.getElementById("nome").value;
+            let email = document.getElementById("email").value;
+            let mensagem = document.getElementById("mensagem").value;
+            let sucesso = document.getElementById("mensagemSucesso");
+
+            // validação simples
+            if (nome === "" || email === "" || mensagem === "") {
+                alert("Preencha todos os campos!");
+                return;
+            }
+
+            // validação simples email
+            if (!email.includes("@")) {
+                alert("Digite um email válido!");
+                return;
+            }
+
+            // mensagem de sucesso
+            sucesso.style.display = "block";
+            sucesso.innerHTML = "Mensagem enviada com sucesso!";
+
+            // limpar
+            document.getElementById("formulario").reset();
+        }
+    </script>
+
+</body>
+
+</html>

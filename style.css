@@ -1,0 +1,293 @@
+/* =======================================================
+   PORTFÓLIO PESSOAL TRAB
+   Desenvolvido por: Eduardo Okasaki
+   Disciplina: Fundamentos da Programação Web
+   ======================================================= */
+
+/* estilização geral da pág */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* transição global (melhora UX geral do site) */
+body *{
+    transition: 0.3s ease;
+}
+
+/* paleta de cores site */
+:root{
+    --cor-principal:#2563eb;
+    --cor-secundaria:#1d4ed8;
+    --cor-fundo:#eef2f7;
+    --cor-card:#ffffff;
+    --cor-texto:#1f2937;
+    --cor-menu:#0f172a;
+    --cor-hover:#3b82f6;
+    --cor-borda:#d6dce5;
+}
+
+/* Tema escuro */
+.dark-mode{
+    --cor-fundo:#0f172a;
+    --cor-card:#1e293b;
+    --cor-texto:#f1f5f9;
+    --cor-menu:#020617;
+    --cor-borda:#334155;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* ================= MENU ================= */
+
+nav{
+    background: var(--cor-menu);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    padding:18px;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:0 3px 12px rgba(0,0,0,.2);
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#60a5fa;
+    transform: translateY(-2px);
+}
+
+/* Botão de tema */
+#tema{
+    background:var(--cor-principal);
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#tema:hover{
+    background:var(--cor-hover);
+    transform: scale(1.05);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width:100%;
+    padding:70px 20px;
+    text-align:center;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+}
+
+header h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+header p{
+    font-size:18px;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* ================= CARDS ================= */
+
+.card{
+    background:var(--cor-card);
+    border-radius:15px;
+    margin-bottom:30px;
+    padding:25px;
+    border-top:6px solid var(--cor-principal);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:var(--cor-principal);
+}
+
+.card p{
+    line-height:1.7;
+    text-align:justify;
+}
+
+/* ================= LISTAS ================= */
+
+ul{
+    margin-left:25px;
+}
+
+li{
+    margin-bottom:10px;
+}
+
+/* ================= PORTFÓLIO ================= */
+
+.projetos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.projeto{
+    background:var(--cor-card);
+    border-radius:12px;
+    border:1px solid var(--cor-borda);
+    padding:20px;
+}
+
+.projeto:hover{
+    transform:scale(1.04);
+}
+
+.projeto h3{
+    color:var(--cor-principal);
+    margin-bottom:10px;
+}
+
+.projeto p{
+    margin-bottom:15px;
+}
+
+.projeto a{
+    text-decoration:none;
+    color:white;
+    background:var(--cor-principal);
+    padding:10px 18px;
+    border-radius:6px;
+    display:inline-block;
+}
+
+.projeto a:hover{
+    background:var(--cor-hover);
+}
+
+/* ================= CONTATO ================= */
+
+.contato{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.info{
+    background:var(--cor-card);
+    padding:25px;
+    border-radius:15px;
+    border-top:6px solid var(--cor-principal);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+form{
+    background:var(--cor-card);
+    padding:25px;
+    border-radius:15px;
+    border-top:6px solid var(--cor-principal);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* foco nos inputs (melhora experiência) */
+input:focus,
+textarea:focus{
+    outline:none;
+    border:2px solid var(--cor-principal);
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:18px;
+    border:1px solid var(--cor-borda);
+    border-radius:8px;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:140px;
+}
+
+/* botão geral */
+button{
+    background:var(--cor-principal);
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:var(--cor-hover);
+    transform: scale(1.03);
+}
+
+/* mensagem de sucesso */
+#mensagemSucesso{
+    display:none;
+    margin-top:20px;
+    padding:15px;
+    border-radius:8px;
+    background:#22c55e;
+    color:white;
+    font-weight:bold;
+    text-align:center;
+}
+
+/* ================= RODAPÉ ================= */
+
+footer{
+    background:var(--cor-menu);
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+
+/* ================= RESPONSIVO ================= */
+
+@media(max-width:768px){
+
+    nav{
+        flex-wrap:wrap;
+    }
+
+    header h1{
+        font-size:32px;
+    }
+
+    .contato{
+        grid-template-columns:1fr;
+    }
+
+}
